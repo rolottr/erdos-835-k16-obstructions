@@ -1,0 +1,9 @@
+Erdős Problem #835 — Structural Obstructions (k = 16 and Prime p = k + 1)
+Copyright 2026 Nicolas Fernando Martini
+
+Adapted material notice (Apache-2.0):
+The problem definition `Erdos835.Property` in `Erdos835/Defs.lean` corresponds to
+the statement in google-deepmind/formal-conjectures
+(Copyright 2025, 2026 The Formal Conjectures Authors):
+  - FormalConjectures/ErdosProblems/835.lean (commit d5e7b76052b93154250a86c7bf68e578edc2e1f7)
+licensed under the Apache License, Version 2.0 (see `LICENSE`).

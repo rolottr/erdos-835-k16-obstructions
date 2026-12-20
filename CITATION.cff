@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Lean 4 Structural Obstructions for Erdős Problem #835 (k = 16 and Prime p = k + 1)"
+type: software
+version: "0.1.0"
+date-released: "2026-12-20"
+license: "Apache-2.0"
+repository-code: "https://github.com/rolottr/erdos-835-k16-obstructions"
+authors:
+  - given-names: "Nicolas Fernando"
+    family-names: "Martini"
+    email: "nmartini.dev@gmail.com"
+    alias: "rolottr"
+abstract: >-
+  Pure-kernel Lean 4 formalization of conditional automorphism restrictions and
+  unconditional Walsh-Hadamard irregularity lower bounds for Erdős Problem #835
+  at the smallest open case k = 16 (S(15, 16, 32) / J(32, 16)) and general prime
+  p = k + 1, restricting |AutColoring 16 c| to {1, 3, 5, 7, 15, 17, 21} with a
+  global fixed point on Fin 32 and proving N_10 >= ceil(88 C(32, 8) / 2025) =
+  457,092 for every S(15, 16, 32). Paired with self-tested C and Python checks.
+  Property 16 and general erdos_835 remain open.
+keywords:
+  - Erdős problems
+  - "Erdős #835"
+  - Lean 4
+  - Steiner systems
+  - Johnson graph
+  - Walsh-Hadamard transform
