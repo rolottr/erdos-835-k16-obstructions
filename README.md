@@ -9,7 +9,7 @@ Pure-kernel Lean 4 formalization (`leanprover/lean4:v4.34.1`, Mathlib `v4.34.1`)
 
 ## Prior Work & Context (Checked 2026-12-20; Yi Yu's notes and Aleznox's concurrent submissions added 2026-12-21)
 
-Full prior-work inventory: [`docs/prior_work_835.md`](docs/prior_work_835.md). Highlights as of 2026-12-20:
+Full prior-work inventory: [`docs/prior_work_835.md`](docs/prior_work_835.md). Highlights as of 2026-12-20, with the two entries added on 2026-12-21 (Yi Yu's notes, read that day, and Aleznox's concurrent submissions) marked accordingly:
 
 - **Databases & upstream:** `teorth/erdosproblems` lists #835 as `verifiable`; `erdosproblems.com/835` (last edited 22 Jan 2026, 9 comments, 0 proof claims; formalised statement: Yes); `erdosproblemaday.com/problem/835` lists `VERIFIABLE (computable)` with a partial working report (`https://erdosproblemaday.com/report/835`, 2026-07-27). OEIS lists no sequences mentioning #835.
 - **Composite `k + 1` and Johnson bound:** Ma–Tang composite non-existence (`PALOMAR-2026-11-01-000008`, `formal-conjectures` PR #7659), `indepNum_johnson_le_johnsonBound` (`PALOMAR-2026-11-06-000013`, PR #7790), and `property_iff_chromaticNumber` (PR #9184, 2026-12-04).
