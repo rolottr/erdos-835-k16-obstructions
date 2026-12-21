@@ -16,8 +16,9 @@ Erdős Problem #835 asks whether there exists `k > 2` such that the `k`-subsets 
 - **Small cases `3 ≤ k ≤ 15`**: Known closed (`k = 4` corresponds to `S(3, 4, 8)` and `k = 6` to the small Witt design `W_12 = S(5, 6, 12)` — distinct from the large Witt design `W_24 = S(5, 8, 24)` — with classical intersection-number / non-existence of large sets results; `k = 10, 12` are addressed in `ElVec1o/erdos835-paper`, `EuclidProofs/euclid-erdos-835`, and `FormalConjectures` open PR #8338). The smallest open case is **`k = 16`** (`k + 1 = 17` prime; `J(32, 16)`, 17 disjoint `S(15, 16, 32)` designs).
 - **Automorphism obstructions at `k = 16` and general `4 ∣ k`**:
   - Earlier September 2026 notes summarized on `erdosproblems.ai/wiki/problems/set_systems/E0835` already record large-prime exclusions at `k = 16`, single-design `PGL` exclusions, and complement-closure arguments.
-  - December 2026 prose preprints (Zenodo 24702043 and 24702045) study involution and 2-subgroup obstructions for `4 ∣ k` and `k ∈ {10, 18}`.
-  - Note: during prior-work retrieval on 2026-12-20, the live problem page, full texts of Zenodo 24702043/24702045, and PR #8338 were not directly fetched; priority claims below are accordingly qualified.
+  - Yi Yu's notes (Zenodo 24702043 and 24702045, dated 30 November 2026, posted 1 December 2026; written proofs, not formalized) prove that for even `k ≥ 4` every nonidentity symmetry involution is fixed-point-free and colour-fixing, possible only if `k ≡ 2 (mod 4)` and `k ∉ {10, 18}`, so the symmetry group has odd order when `4 ∣ k`; they also bound the `2`-subgroups for `k ≡ 2 (mod 8)`. The odd-order statement is contribution 5 below, which is therefore a Lean 4 formalization of an earlier posted result.
+  - Aleznox (`Aleznox/erdos-835`; EPAD submissions `qeqmx9` and `kyjrfw`, 20 December 2026, the first three minutes before this repository's submission per the tracker review) obtained by hand the same `k = 16` order restriction (order dividing 15, 17 or 21) and the involution exclusion for `4 ∣ k`. These two results are concurrent rediscoveries here.
+  - Note: on 2026-12-20 the live problem page, the Zenodo texts and PR #8338 were not fetched; the Zenodo texts were read on 2026-12-21, the others were not.
 - **Walsh–Hadamard irregularity counts on `S(15, 16, 32)`**:
   - An unverified 2026-12-20 EPAD submission (`/submission/6ww239`, Carlos Ibáñez Sánchez) derives `608 N_14 + 231 N_10 ≥ 10 C(32, 12)` via a mod-7 descent congruence, leaving `N_10 = 0` open.
 
@@ -47,7 +48,7 @@ This package does not re-formalize composite `k + 1`, `johnsonBound`, or `k ≤ 
 4. **Universal Dihedral Action Obstruction** (`Erdos835.autSteiner_no_dihedral`):
    For every even `k ≥ 4`, no single `S(k - 1, k, 2k)` admits the specific shift-and-reflection dihedral action of `D_{2k - 1}` on `0 .. 2k - 2` fixing the extra point `2k - 1`. At `k = 16`, this excludes the standard point-fixing `D_31` action (and hence standard `AGL(1, 31)` and `PGL(2, 31)` actions containing it) even for a single `S(15, 16, 32)`.
 5. **Involution exclusion for all `4 ∣ k`** (`Erdos835.autColoring_odd_order_of_four_dvd`):
-   For every `k ≥ 4` with `4 ∣ k`, `|AutColoring k c|` is odd (proved via conjugacy fixed-point counting, transversal inclusion–exclusion, and complement closure).
+   For every `k ≥ 4` with `4 ∣ k`, `|AutColoring k c|` is odd (proved via conjugacy fixed-point counting, transversal inclusion–exclusion, and complement closure). The statement was posted earlier by Yi Yu (Zenodo 24702043/24702045, 1 December 2026) and was obtained concurrently by Aleznox (20 December 2026); only the Lean 4 proof is new here.
 6. **Faithful colour embedding for all powers of two** (`Erdos835.colorPermHom_injective_of_pow_two`):
    For every `m ≥ 2`, `colorPermHom : AutColoring (2^m) c →* Equiv.Perm (Fin (2^m + 1))` is injective.
 7. **Prime candidate set and unique cycle types at `k = 16`** (`Erdos835.k16_autColoring_prime_dvd_mem`, `Erdos835.k16_autColoring_unique_fix_card`):
