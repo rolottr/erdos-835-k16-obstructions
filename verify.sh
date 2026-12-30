@@ -2,6 +2,8 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
+sha256sum -c SHA256SUMS
+rm -rf .lake/build
 python3 scripts/lean_gate.py \
   --root . \
   --module Erdos835 \
@@ -37,6 +39,16 @@ python3 scripts/lean_gate.py \
   --theorem Erdos835.property_two \
   --theorem Erdos835.steiner_1_2_4_exists
 
+for source in Erdos835/*.lean Erdos835.lean; do
+  mod=${source%.lean}
+  echo "Replaying ${mod//\//.}"
+  lake env leanchecker "${mod//\//.}"
+done
+{
+  echo 'import Erdos835'
+  awk '$1 == "--theorem" {print "#print axioms", $2}' verify.sh
+} | lake env lean --stdin
+
 python3 -O experiments/check_n10_m2.py --self-test
 python3 -O experiments/check_n10_m2.py
 python3 -O experiments/probe_835_k16.py --self-test
@@ -51,3 +63,5 @@ cc -O2 -Wall -Wextra -Werror experiments/dlx_erdos835.c -o "$TMPBIN/dlx_erdos835
 cc -O2 -Wall -Wextra -Werror experiments/test_z17_starters.c -o "$TMPBIN/test_z17_starters"
 "$TMPBIN/test_z17_starters" --self-test
 "$TMPBIN/test_z17_starters"
+
+bash gate0/verify.sh

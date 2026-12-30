@@ -1,0 +1,15 @@
+{
+  "constants": {
+    "classes": 69,
+    "eight": 65,
+    "five": 12,
+    "jobs": 49,
+    "six": 1,
+    "stars": 26,
+    "tables": 23684,
+    "ten": 4,
+    "types16": 4401,
+    "typesAll": 105312
+  },
+  "script_sha256": "f0636852f7549597bf904def711d00e83955862e87dd0875c3628e7635f084b7"
+}

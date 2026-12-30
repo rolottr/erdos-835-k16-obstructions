@@ -5,7 +5,16 @@ Pure-kernel Lean 4 formalization (`leanprover/lean4:v4.34.1`, Mathlib `v4.34.1`)
 **Author:** Nicolas Fernando Martini (`nmartini.dev@gmail.com`)  
 **Upstream target:** `google-deepmind/formal-conjectures` — [`FormalConjectures/ErdosProblems/835.lean`](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/835.lean) (commit `d5e7b76052b93154250a86c7bf68e578edc2e1f7`)  
 **Status:** Preliminary partial result (`Property 16` and general `erdos_835` remain **OPEN**).  
-**Evidence labels:** Scope: `partial` | Proof: `Lean 4 kernel-verified` (standard axioms only; zero `sorry`, `admit`, `native_decide`) | Review: `cross-family AI blind review (Codex gpt-6.3-astra High); not human peer-reviewed`.
+The Lean evidence and review history below apply to v0.1.0. The v0.2.0 additions are computational and have no new Lean proof or independent review claim.
+
+## What v0.2.0 adds
+
+Under a 17-cycle on points that permutes the colours, the first layers of a hypothetical colouring give 15 matchings called starters. A starter is strong if its eight edge sums modulo 17 are distinct and nonzero. The finite searches give two conditional restrictions.
+
+* **At most seven strong starters.** The 69 partition classes with eight or more strong starters all contain one of 26 incompatible stars. Two exact-cover searches supply 23,684 candidate tables for 49 pairs.
+* **At most six if the patterned starter is present.** A separate search uses 6,440 tables for 14 representative pairs with the matching x ↔ −x. It tests seven strong neighbours of that centre. The restriction leaves stars with weaker neighbours open.
+
+The release also includes explicit six-table witnesses, bounded exact Delsarte LP certificates for 2 ≤ k ≤ 30, small graph checks and named-colour triple counts through prime k+1 = 31. See [finite checks and their limits](gate0/README.md) for the reduction, data format, positive controls and extended searches. The [2026-12-30 prior-work check](PRIOR_WORK.md) credits the earlier cyclic reduction and three-block calculations, including Aleznox and MaxwellLaw. No symmetry is assumed in the original problem.
 
 ## Prior Work & Context (Checked 2026-12-20; Yi Yu's notes and Aleznox's concurrent submissions added 2026-12-21)
 
@@ -28,7 +37,7 @@ See [`docs/frontier_report.md`](docs/frontier_report.md) for the full technical 
   - `k16_autColoring_card21_nonabelian`: any order-21 group is non-abelian (ruling out `C_21`).
   - `k16_autColoring_exists_global_fixed_point`: every admissible 17-colouring fixes a global point `x : Fin 32`.
 - **Unconditional Walsh–Hadamard Irregularity Bounds** (`Erdos835/Walsh.lean`, `Erdos835/Irregularity.lean`):
-  - `walsh_bFn_eq` (`W b = 2^k b` for the shifted indicator `b(U) = 1_B(U) - 1/(k+1) * 1_{|U|=k}`) and `G_ind_interchange`.
+  - `walsh_bFn_eq` (`W b = 2^k b` for the shifted indicator `b(U) = 1_B(U) - 1/(k+1) * 1_{|U|=k}`) and `G_fn_interchange`.
   - `s15_16_32_all_8sets_irregular`, `s15_16_32_all_12sets_irregular`, `s15_16_32_casibus_mod7_congruence`.
   - `s15_16_32_mod5_congruence` (`∑ g_X(D) ≡ 1 (mod 5)`), `simple_pairs_card_le_two`, and **`s15_16_32_irregular_10sets_ge`** proving **`N_10 ≥ ⌈88 C(32, 8) / 2025⌉ = 457,092`** unconditionally for every `S(15, 16, 32)`.
 - **Combined Umbrella Theorems & Witnesses** (`Erdos835/Main.lean`, `Erdos835/Witnesses.lean`):
@@ -46,12 +55,16 @@ See [`docs/frontier_report.md`](docs/frontier_report.md) for the full technical 
 
 ```bash
 lake exe cache get
-bash verify.sh
+./verify.sh
 ```
 
 `verify.sh` runs `scripts/lean_gate.py` (source scan, `lake build`, `leanchecker` kernel replay, and axiom audit on all 29 headline theorems verifying `Classical.choice`, `Quot.sound`, `propext` only with zero `sorry`, `admit`, or `native_decide`), followed by all Python `-O` self-tests and normal checks (`experiments/{check_n10_m2,probe_835_k16,probe_835_v2}.py`) and compiling/running both C suites (`experiments/{dlx_erdos835,test_z17_starters}.c`) with `-O2 -Wall -Wextra -Werror`.
 
+Version 0.2.0 also checks `SHA256SUMS`, clears the local project build before compiling, replays all eight project modules individually, prints the axioms of the same headline theorems and runs `./gate0/verify.sh`. Use a Linux environment with Lean via elan, Python 3.10+, GCC with C++20 and GNU coreutils. CI checks the supplied table catalogs. To regenerate them and run the complete patterned seven-neighbour sweep on a suitable AVX-512 host, run `./gate0/rebuild.sh`. See [reproduction instructions](gate0/README.md#reproduction).
+
 ## AI Involvement
+
+The following history concerns v0.1.0. The added v0.2.0 programs, documentation and verification work were AI-assisted. The original review did not cover them.
 
 - Lean 4 formalization, C/Python experiments, and packaging drafted with **Gemini Neon** (Google DeepMind via Antigravity).
 - Blind statement check (`Verdict: ready`, 0 Critical / 0 Major) and independent blind adversarial review (which caught doc/script issues and contributed the deduction `N_10 ≥ 457,092`, subsequently formalized in Lean 4) performed by **Codex `gpt-6.3-astra` High** (OpenAI).

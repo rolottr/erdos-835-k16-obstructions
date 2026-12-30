@@ -1,0 +1,21 @@
+{
+  "script": "verify_ef835_r1.py",
+  "script_sha256": "aab2f083a682c2d06b3a923447faea006fa234de53a1b8defc04e75fdf5d427c",
+  "constants": {
+    "K2_TRIPLES": "4",
+    "DELSARTE_K_MAX": "30",
+    "DELSARTE_CASES": "29",
+    "SIMPLEX_K_MAX": "8",
+    "LP_J14_7_EXACT": "1144/3",
+    "LP_J14_7_FLOAT": "381.3333",
+    "LP_J18_9_EXACT": "4420",
+    "PRIME_KS_COUNT_30": "10",
+    "SELF_LOOP_PAIRS": "135",
+    "Z21_MIN_FIXED_G3": "8",
+    "Z17_LS3420_ORBITS": "285",
+    "Z17_LS4521_ORBITS": "1197",
+    "F21_LS4521_5ORBITS": "969",
+    "F21_LS4521_4ORBITS": "285",
+    "K16_CATALAN": "35357670"
+  }
+}
